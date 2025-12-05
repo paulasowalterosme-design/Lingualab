@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaLab – Plataforma de Prácticas Multilingües</title>
+
+<style>
+    /* Paleta pastel: morados y azules */
+    :root {
+        --morado-claro: #d9c7ff;
+        --morado: #b69bff;
+        --azul-claro: #cfe8ff;
+        --azul: #8dbdff;
+        --texto: #2b2b2b;
+        --blanco: #ffffff;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--azul-claro);
+        color: var(--texto);
+    }
+
+    header {
+        background: linear-gradient(135deg, var(--morado), var(--azul));
+        padding: 80px 20px;
+        text-align: center;
+        color: var(--blanco);
+    }
+
+    header h1 {
+        font-size: 2.8rem;
+    }
+
+    .btn-cta {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 14px 28px;
+        background: var(--morado-claro);
+        color: var(--texto);
+        border-radius: 25px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-cta:hover {
+        background: var(--blanco);
+        transform: scale(1.05);
+    }
+
+    /* Navegación flotante */
+    nav {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: var(--blanco);
+        padding: 10px 20px;
+        border-radius: 20px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+        z-index: 10;
+    }
+
+    nav a {
+        margin: 0 10px;
+        color: var(--texto);
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    section {
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* Tarjetas */
+    .cards {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card {
+        background: var(--blanco);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    /* Animaciones dinámicas */
+    .fade {
+        opacity: 0;
+    }
+
+    .fade-up {
+        animation: fadeUp 1s ease forwards;
+    }
+
+    .fade-left {
+        animation: fadeLeft 1s ease forwards;
+    }
+
+    .fade-right {
+        animation: fadeRight 1s ease forwards;
+    }
+
+    .zoom-in {
+        animation: zoomIn 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeLeft {
+        from { opacity: 0; transform: translateX(-50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeRight {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes zoomIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Animación tarjetas cuando aparecen */
+    .card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Sección registro en dos columnas */
+    .registro-contenedor {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .registro-texto, .registro-form {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    iframe {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        background: var(--blanco);
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        background: var(--morado);
+        color: var(--blanco);
+        margin-top: 40px;
+    }
+
+    /* BOTÓN FLOTANTE – ASISTENTE INTELIGENTE */
+    #boton-asistente {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: var(--morado);
+        color: var(--blanco);
+        padding: 18px 20px;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+        z-index: 20;
+        transition: 0.3s;
+    }
+
+    #boton-asistente:hover {
+        transform: scale(1.1);
+        background: var(--morado-claro);
+    }
+
+    /* PANEL DEL ASISTENTE */
+    #panel-asistente {
+        position: fixed;
+        right: -350px;
+        bottom: 0;
+        width: 320px;
+        height: 420px;
+        background: var(--blanco);
+        border-left: 3px solid var(--morado);
+        box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+        padding: 15px;
+        transition: 0.4s;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #panel-asistente.open {
+        right: 0;
+    }
+
+    #panel-asistente h3 {
+        text-align: center;
+        color: var(--morado);
+    }
+
+    #asistente-mensajes {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px;
+        background: #f7f2ff;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    #asistente-input {
+        display: flex;
+        gap: 5px;
+    }
+
+    #asistente-input input {
+        flex: 1;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    #asistente-input button {
+        padding: 8px 12px;
+        background: var(--azul);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* Scroll suave */
+    document.querySelectorAll("a[href^='#']").forEach(link => {
+        link.addEventListener("click", function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
+        });
+    });
+
+    /* Animaciones al hacer scroll */
+    const elements = document.querySelectorAll(".fade, .fade-up, .fade-left, .fade-right, .zoom-in, .card");
+    
+    const showOnScroll = () => {
+        const trigger = window.innerHeight * 0.85;
+        elements.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < trigger) el.classList.add("visible");
+        });
+    };
+
+    window.addEventListener("scroll", showOnScroll);
+    showOnScroll();
+
+    /* Asistente Inteligente */
+    const boton = document.getElementById("boton-asistente");
+    const panel = document.getElementById("panel-asistente");
+
+    boton.addEventListener("click", () => {
+        panel.classList.toggle("open");
+    });
+
+    /* Simula chat simple */
+    const input = document.getElementById("asistente-texto");
+    const mensajes = document.getElementById("asistente-mensajes");
+
+    document.getElementById("asistente-enviar").addEventListener("click", () => {
+        const texto = input.value.trim();
+        if (!texto) return;
+
+        mensajes.innerHTML += `<div><b>Tú:</b> ${texto}</div>`;
+        mensajes.innerHTML += `<div><b>Asistente:</b> Estoy aquí para ayudarte con LinguaLab 😊</div>`;
+        input.value = "";
+        mensajes.scrollTop = mensajes.scrollHeight;
+    });
+});
+</script>
+
+</head>
+
+<body>
+
+<!-- Menú navegación -->
+<nav>
+    <a href="#que-es">¿Qué es?</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#registro">Registro</a>
+</nav>
+
+<!-- Sección Hero -->
+<header class="zoom-in">
+    <h1>LinguaLab – Plataforma de Prácticas Multilingües</h1>
+    <p>Un espacio digital creado por la Universidad Global Europea para acompañar a estudiantes internacionales en su proceso de aprendizaje lingüístico.</p>
+    <a href="#registro" class="btn-cta">Quiero participar</a>
+</header>
+
+<!-- Sección ¿Qué es LinguaLab? -->
+<section id="que-es" class="fade-left">
+    <h2>¿Qué es LinguaLab?</h2>
+    <p>
+        LinguaLab es una iniciativa que combina prácticas reales, acompañamiento humano
+        y asistencia inteligente para brindar una experiencia completa a estudiantes internacionales.
+    </p>
+</section>
+
+<!-- Sección Objetivos -->
+<section id="objetivos" class="fade-right">
+    <h2>Objetivos del programa</h2>
+    <ul>
+        <li>Mejorar competencias comunicativas en distintos idiomas.</li>
+        <li>Apoyar la adaptación del estudiante internacional.</li>
+        <li>Ofrecer tutorías guiadas y seguimiento personalizado.</li>
+        <li>Fomentar la participación mediante retos semanales.</li>
+        <li>Brindar soporte 24/7 con asistente inteligente.</li>
+    </ul>
+</section>
+
+<!-- Sección Actividades -->
+<section id="actividades" class="fade-up">
+    <h2>Actividades y Beneficios</h2>
+    <div class="cards">
+        <div class="card"> <h3>Retos semanales</h3><p>Conversaciones reales y prácticas guiadas.</p> </div>
+        <div class="card"> <h3>Tutorías personalizadas</h3><p>Sesiones con especialistas.</p> </div>
+        <div class="card"> <h3>Material descargable</h3><p>Recursos para practicar a tu ritmo.</p> </div>
+        <div class="card"> <h3>Acompañamiento 24/7</h3><p>Asistente inteligente integrado.</p> </div>
+    </div>
+</section>
+
+<!-- Registro -->
+<section id="registro" class="zoom-in">
+    <h2>Registro</h2>
+    <div class="registro-contenedor">
+        <div class="registro-texto">
+            <p>Completa el formulario para unirte a LinguaLab.</p>
+            <p>Recibirás acceso inmediato a:</p>
+            <ul>
+                <li>Retos semanales.</li>
+                <li>Sesiones con tutores.</li>
+                <li>Material descargable.</li>
+                <li>Asistente inteligente.</li>
+            </ul>
+        </div>
+
+        <div class="registro-form">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSemL2ARDNfn6ad0I8ftS7QO_t5KdwkZQ7qi97xFMvNcOCBoqw/viewform?embedded=true" 
+                    height="959">Cargando…</iframe>
+        </div>
+    </div>
+</section>
+
+<!-- BOTÓN FLOTANTE DEL ASISTENTE -->
+<div id="boton-asistente">💬</div>
+
+<!-- PANEL DEL ASISTENTE -->
+<div id="panel-asistente">
+    <h3>Asistente LinguaLab</h3>
+    <div id="asistente-mensajes"></div>
+    <div id="asistente-input">
+        <input id="asistente-texto" type="text" placeholder="Escribe tu pregunta...">
+        <button id="asistente-enviar">Enviar</button>
+    </div>
+</div>
+
+<!-- Pie -->
+<footer>
+    Universidad Global Europea — Prototipo académico para el curso de Automatización de Procesos
+</footer>
+
+</body>
+</html>
